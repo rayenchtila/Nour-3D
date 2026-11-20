@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65d66756ae7fd3479964f2a6fb0c347, type: 3}
+  m_Name: m1_orientation
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.MissionDefinition
+  id: m1_orientation
+  title: Orientation dive
+  briefing: Scan and sort the debris.
+  completionNote: You know the basics.
+  lesson: Scanning tells you what an item is made of, and that decides how to dispose of it.
+  objectives:
+  - id: scan
+    type: 0
+    description: Scan unidentified debris
+    target: 3
+    asPercent: 0
+  - id: sort
+    type: 1
+    description: Sort debris into the correct bin
+    target: 2
+    asPercent: 0
+  unlocksTool: 0
+  toolToUnlock: 0
+  completionBonus: 150
+  codexUnlocksOnStart: []
+  guidanceMarkerId: station

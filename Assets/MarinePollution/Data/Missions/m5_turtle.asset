@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65d66756ae7fd3479964f2a6fb0c347, type: 3}
+  m_Name: m5_turtle
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.MissionDefinition
+  id: m5_turtle
+  title: Free the turtle
+  briefing: 'Press 2: cut the net.'
+  completionNote: The turtle is free.
+  lesson: Lost fishing gear keeps catching animals for years.
+  objectives:
+  - id: cut
+    type: 4
+    description: Cut the tight net lines
+    target: 3
+    asPercent: 0
+  - id: free
+    type: 5
+    description: Free the sea turtle
+    target: 1
+    asPercent: 0
+  unlocksTool: 1
+  toolToUnlock: 1
+  completionBonus: 500
+  codexUnlocksOnStart:
+  - topic_ghostnet
+  guidanceMarkerId: net

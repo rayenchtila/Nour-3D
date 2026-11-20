@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: plastic_drum
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: plastic_drum
+  displayName: Plastic drum
+  category: 0
+  materialName: HDPE
+  hazard: 1
+  description: A sealed plastic drum.
+  impact: Floats far, then cracks and leaks.
+  disposalTip: Return drums to the supplier.
+  persistenceYears: 450
+  persistenceLabelOverride: Hundreds of years
+  massKg: 3
+  volumeLiters: 120
+  airFraction: 0.975
+  waterIngressPerMinute: 0.02
+  dragCoefficient: 1.1
+  dragArea: 0.3
+  uprightTorque: 0
+  heavy: 1
+  leachPerSecond: 0.005
+  foulingPerMinute: 0.05
+  foulingMassGain: 2
+  scanPoints: 25
+  sortPoints: 150
+  thumbnail: {fileID: 2800000, guid: f3c31072ca9f0894fa611341c2442244, type: 3}
+  prefab: {fileID: 6754312490608395043, guid: da29b6ff0dfb8a04897b7a2ca941ddbd, type: 3}

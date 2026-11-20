@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: six_pack_ring
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: six_pack_ring
+  displayName: Six-pack ring
+  category: 0
+  materialName: Polyethylene
+  hazard: 1
+  description: A plastic can carrier.
+  impact: Animals get trapped in the loops.
+  disposalTip: Cut every loop before binning.
+  persistenceYears: 400
+  persistenceLabelOverride: 
+  massKg: 0.012
+  volumeLiters: 0.013
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1.1
+  dragArea: 0.02
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.1
+  foulingMassGain: 2
+  scanPoints: 25
+  sortPoints: 110
+  thumbnail: {fileID: 2800000, guid: 507bee611e68dbb4f8a95b340213c92c, type: 3}
+  prefab: {fileID: 895061935327282464, guid: b573d98b320ba2040b7f7503a000810a, type: 3}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: cigarette_butts
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: cigarette_butts
+  displayName: Cigarette butts
+  category: 0
+  materialName: Cellulose acetate filters
+  hazard: 1
+  description: Filters made of plastic fibre.
+  impact: Releases toxic chemicals into the water.
+  disposalTip: Use a pocket ashtray.
+  persistenceYears: 5
+  persistenceLabelOverride: "1\u20135 years"
+  massKg: 0.012
+  volumeLiters: 0.008
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1
+  dragArea: 0.004
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0.02
+  foulingPerMinute: 0.1
+  foulingMassGain: 0.3
+  scanPoints: 25
+  sortPoints: 120
+  thumbnail: {fileID: 2800000, guid: e481a8ccd2458a2489278e179f2b0e9e, type: 3}
+  prefab: {fileID: 7730962918640013903, guid: b5bc42371306fb44da049763a085bc20, type: 3}

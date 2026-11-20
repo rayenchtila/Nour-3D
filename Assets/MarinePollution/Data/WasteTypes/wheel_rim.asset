@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: wheel_rim
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: wheel_rim
+  displayName: Wheel rim
+  category: 1
+  materialName: Steel
+  hazard: 0
+  description: A rusted wheel rim.
+  impact: Heavy metal crushes seabed life.
+  disposalTip: Take vehicle parts to a scrap yard.
+  persistenceYears: 100
+  persistenceLabelOverride: Decades to centuries
+  massKg: 8
+  volumeLiters: 1.1
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1
+  dragArea: 0.12
+  uprightTorque: 0
+  heavy: 1
+  leachPerSecond: 0
+  foulingPerMinute: 0.04
+  foulingMassGain: 0.1
+  scanPoints: 25
+  sortPoints: 150
+  thumbnail: {fileID: 2800000, guid: 1907a9f23eef9a64fb47b357f064e44b, type: 3}
+  prefab: {fileID: 1348089368156041409, guid: b078374a36d1e9547bd12ebe57572250, type: 3}

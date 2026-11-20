@@ -1,0 +1,141 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:mp="OceanDiscovery.Pollution.UI" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Hud.uss" />
+    <ui:VisualElement name="hud" class="screen" picking-mode="Ignore">
+
+        <mp:MarkerLayer name="markers" class="screen hud-markers" picking-mode="Ignore" />
+
+        <ui:VisualElement name="mission-card" class="panel hud-mission" picking-mode="Ignore">
+            <ui:Label name="mission-title" class="t-title" text="Orientation dive" picking-mode="Ignore" style="margin-top: 4px;" />
+            <ui:Label name="mission-brief" class="hud-mission__brief" text="" picking-mode="Ignore" />
+            <ui:VisualElement name="objectives" class="objectives" picking-mode="Ignore" />
+            <ui:VisualElement class="meter hud-mission__meter" picking-mode="Ignore">
+                <ui:VisualElement name="mission-meter" class="meter__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="status" class="hud-status" picking-mode="Ignore">
+            <ui:VisualElement class="panel hud-health" picking-mode="Ignore">
+                <ui:VisualElement class="hud-health__ringwrap" picking-mode="Ignore">
+                    <mp:RingMeter name="health-ring" class="hud-health__ring" picking-mode="Ignore" />
+                    <ui:Label name="health-value" class="hud-health__value" text="0" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-health__text" picking-mode="Ignore">
+                    <ui:Label class="t-micro" text="OCEAN HEALTH" picking-mode="Ignore" />
+                    <ui:Label name="health-state" class="t-title" text="Critical" picking-mode="Ignore" style="margin-top: 2px; font-size: 20px;" />
+                    <ui:Label name="health-delta" class="hud-health__delta" text="" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="panel hud-readouts" picking-mode="Ignore">
+                <ui:VisualElement class="readout" picking-mode="Ignore">
+                    <ui:Label class="t-micro" text="DEPTH" picking-mode="Ignore" />
+                    <ui:Label name="readout-depth" class="readout__value" text="0.0 m" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="readout" picking-mode="Ignore">
+                    <ui:Label class="t-micro" text="WATER QUALITY" picking-mode="Ignore" />
+                    <ui:VisualElement class="row" picking-mode="Ignore">
+                        <mp:TrendArrow name="readout-quality-arrow" class="readout__arrow" picking-mode="Ignore" />
+                        <ui:Label name="readout-quality" class="readout__value" text="Good" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="readout" picking-mode="Ignore">
+                    <ui:Label class="t-micro" text="DEBRIS LEFT" picking-mode="Ignore" />
+                    <ui:Label name="readout-debris" class="readout__value" text="0" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="map-panel" class="panel hud-map" picking-mode="Ignore">
+                <mp:MiniMapView name="minimap" class="hud-map__view" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-map__caption" picking-mode="Ignore">
+                    <ui:Label class="t-micro" text="POLLUTION MAP" picking-mode="Ignore" />
+                    <ui:VisualElement class="row" picking-mode="Ignore">
+                        <ui:Label name="map-key" class="keycap" text="M" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="toasts" class="hud-toasts" picking-mode="Ignore" />
+
+        <ui:VisualElement name="banner" class="hud-banner" picking-mode="Ignore">
+            <ui:Label name="banner-title" class="t-display hud-banner__title" text="Orientation dive" picking-mode="Ignore" />
+            <ui:Label name="banner-text" class="hud-banner__text" text="" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="learn-card" class="panel hud-learn" picking-mode="Ignore">
+            <ui:Label class="t-micro c-accent" text="NEW INFORMATION" picking-mode="Ignore" />
+            <ui:Label name="learn-title" class="t-title hud-learn__title" text="" picking-mode="Ignore" />
+            <ui:Label name="learn-fact" class="hud-learn__fact" text="" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-learn__meta" picking-mode="Ignore">
+                <ui:Label name="learn-key" class="keycap" text="TAB" picking-mode="Ignore" />
+                <ui:Label class="t-small" text="Read more in Informations" picking-mode="Ignore" style="margin-left: 10px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="reticle" class="hud-reticle" picking-mode="Ignore">
+            <mp:RingMeter name="reticle-progress" class="hud-reticle__progress" picking-mode="Ignore" />
+            <ui:VisualElement name="reticle-ring" class="hud-reticle__ring" picking-mode="Ignore" />
+            <ui:VisualElement name="reticle-dot" class="hud-reticle__dot" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="focus-label" class="panel hud-focus" picking-mode="Ignore">
+            <ui:VisualElement name="focus-chip" class="hud-focus__chip" picking-mode="Ignore" />
+            <ui:VisualElement picking-mode="Ignore">
+                <ui:Label name="focus-name" class="hud-focus__name" text="" picking-mode="Ignore" />
+                <ui:Label name="focus-status" class="hud-focus__status" text="" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="guide" class="hud-guide" picking-mode="Ignore">
+            <ui:VisualElement name="guide-diamond" class="hud-guide__diamond" picking-mode="Ignore" />
+            <ui:Label name="guide-label" class="hud-guide__label" text="" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="bin-feedback" class="screen" picking-mode="Ignore" />
+
+        <ui:VisualElement name="step" class="hud-step" picking-mode="Ignore">
+            <ui:VisualElement name="step-card" class="panel hud-step__card" picking-mode="Ignore">
+                <mp:StatusGlyph name="step-glyph" class="hud-step__glyph" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-step__text" picking-mode="Ignore">
+                    <ui:Label name="step-kicker" class="t-micro hud-step__kicker" text="STEP COMPLETE" picking-mode="Ignore" />
+                    <ui:Label name="step-title" class="hud-step__title" text="" picking-mode="Ignore" />
+                    <ui:Label name="step-sub" class="hud-step__sub" text="" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="boundary" class="hud-boundary" text="LEAVING THE DIVE AREA  ·  TURN BACK" picking-mode="Ignore" />
+
+        <ui:Label name="hint" class="hud-hint" text="" picking-mode="Ignore" />
+
+        <ui:VisualElement name="carry" class="panel hud-carry" picking-mode="Ignore">
+            <ui:VisualElement name="carry-chip" class="hud-carry__chip" picking-mode="Ignore" />
+            <ui:VisualElement class="grow" picking-mode="Ignore">
+                <ui:Label class="t-micro" text="CARRYING" picking-mode="Ignore" />
+                <ui:Label name="carry-name" class="hud-carry__name" text="" picking-mode="Ignore" />
+                <ui:Label name="carry-target" class="t-small" text="" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="score" class="hud-score" picking-mode="Ignore">
+            <ui:Label name="score-value" class="hud-score__value" text="0" picking-mode="Ignore" />
+            <ui:Label class="t-micro" text="SCORE" picking-mode="Ignore" />
+            <ui:Label name="score-sub" class="hud-score__sub" text="" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="bigmap" class="screen hud-bigmap" picking-mode="Ignore">
+            <ui:VisualElement name="bigmap-frame" class="hud-bigmap__frame" picking-mode="Ignore">
+                <mp:MiniMapView name="bigmap-view" class="hud-bigmap__view" picking-mode="Ignore" />
+                <ui:Label name="bigmap-turtle-tag" class="hud-bigmap__tag" text="TURTLE" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-bigmap__side" picking-mode="Ignore">
+                <ui:Label class="t-micro" text="POLLUTION MAP" picking-mode="Ignore" />
+                <ui:VisualElement class="row hud-bigmap__close" picking-mode="Ignore">
+                    <ui:Label name="bigmap-key" class="keycap" text="M" picking-mode="Ignore" />
+                    <ui:Label class="t-small" text="Close" picking-mode="Ignore" style="margin-left: 10px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

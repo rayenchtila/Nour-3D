@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: plastic_bucket
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: plastic_bucket
+  displayName: Plastic bucket
+  category: 0
+  materialName: HDPE
+  hazard: 0
+  description: A rigid household bucket.
+  impact: Drifts for years and slowly crumbles.
+  disposalTip: Reuse, repair or recycle it.
+  persistenceYears: 450
+  persistenceLabelOverride: Hundreds of years
+  massKg: 0.35
+  volumeLiters: 0.9
+  airFraction: 0.6
+  waterIngressPerMinute: 0.2
+  dragCoefficient: 1
+  dragArea: 0.06
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.06
+  foulingMassGain: 2
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: 62e89fed91ac08142a652731db1aaa9d, type: 3}
+  prefab: {fileID: 4890757565046120114, guid: 489f04d18c2244946ae968b1e019df23, type: 3}

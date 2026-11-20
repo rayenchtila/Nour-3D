@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="results" class="screen scrim center">
+        <ui:VisualElement class="results__panel">
+            <ui:VisualElement class="results__hero">
+                <ui:Label class="t-micro c-accent" text="DIVE COMPLETE" />
+                <ui:Label name="rs-rank" class="rs-rank t-display" text="Reef Guardian" />
+                <ui:Label name="rs-rank-note" class="t-body" text="" style="margin-top: 8px;" />
+                <ui:Label name="rs-score" class="rs-score" text="0" />
+                <ui:Label class="t-micro rs-score-sub" text="FINAL SCORE" />
+                <ui:VisualElement class="rule" style="margin-top: 28px;" />
+                <ui:VisualElement name="rs-rows" class="rs-rows" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="results__body">
+                <ui:Label class="t-micro" text="OCEAN HEALTH" />
+                <ui:VisualElement class="rs-health">
+                    <ui:VisualElement class="rs-health__col">
+                        <ui:Label class="t-small" text="When you arrived" />
+                        <ui:Label name="rs-health-start" class="rs-health__num c-warn" text="0" />
+                        <ui:VisualElement class="meter meter--tall"><ui:VisualElement name="rs-bar-start" class="meter__fill" style="background-color: rgb(242,178,76);" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="rs-health__col rs-health__col--b">
+                        <ui:Label class="t-small" text="When you left" />
+                        <ui:Label name="rs-health-end" class="rs-health__num c-accent" text="0" />
+                        <ui:VisualElement class="meter meter--tall"><ui:VisualElement name="rs-bar-end" class="meter__fill" /></ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="rule" style="margin-top: 26px;" />
+                <ui:Label class="t-micro" text="WHAT YOU CAN DO ON LAND" />
+                <ui:VisualElement name="rs-actions" class="rs-list">
+                    <ui:VisualElement class="rs-item"><ui:Label class="rs-item__n" text="01" /><ui:Label class="rs-item__t" text="Cut down on single-use plastics and choose reusable bottles, bags and cups." /></ui:VisualElement>
+                    <ui:VisualElement class="rs-item"><ui:Label class="rs-item__n" text="02" /><ui:Label class="rs-item__t" text="Sort and recycle correctly. Never pour oil, paint or chemicals down a drain: it leads to the sea." /></ui:VisualElement>
+                    <ui:VisualElement class="rs-item"><ui:Label class="rs-item__n" text="03" /><ui:Label class="rs-item__t" text="Join a beach or river clean-up and report abandoned fishing gear to the local authority." /></ui:VisualElement>
+                    <ui:VisualElement class="rs-item"><ui:Label class="rs-item__n" text="04" /><ui:Label class="rs-item__t" text="Support sustainable fisheries and policies that stop waste at the source." /></ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="rule" style="margin-top: 14px;" />
+                <ui:Label class="t-micro" text="YOU LEARNED ABOUT" />
+                <ui:Label name="rs-learned" class="t-body" text="" style="margin-top: 8px;" />
+
+                <ui:VisualElement class="results__actions">
+                    <ui:Button name="btn-again" class="btn btn--primary" text="DIVE AGAIN" />
+                    <ui:Button name="btn-quit" class="btn btn--quiet" text="QUIT" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

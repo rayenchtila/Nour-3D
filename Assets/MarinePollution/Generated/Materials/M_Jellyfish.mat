@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Jellyfish
+  m_Shader: {fileID: 4800000, guid: d5c4bf01b30ad454ebd7ed37e5df261b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _ANIM_FLUTTER
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Anim: 3
+    - _AnimAmplitude: 0.035
+    - _AnimFrequency: 3
+    - _AnimLength: 1
+    - _AnimSpeed: 1.3
+    - _BumpScale: 1
+    - _Cull: 0
+    - _Cutoff: 0.5
+    - _DeadKeep: 0.5
+    - _EdgeAlpha: 0.7
+    - _Fouling: 0
+    - _FresnelPower: 2
+    - _Health: 1
+    - _Metallic: 0
+    - _Phase: 0
+    - _Smoothness: 0.9
+    - _Translucency: 1.2
+    - _UseNormal: 0
+    m_Colors:
+    - _BaseColor: {r: 0.78, g: 0.62, b: 1, a: 0.38}
+    - _DeadColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    - _EmissionColor: {r: 0.16, g: 0.07, b: 0.28, a: 1}
+    - _RimColor: {r: 0, g: 0, b: 0, a: 0}
+    - _TranslucencyColor: {r: 0.7, g: 0.5, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

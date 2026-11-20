@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: glass_bottle
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: glass_bottle
+  displayName: Glass bottle
+  category: 2
+  materialName: Soda-lime glass
+  hazard: 0
+  description: A glass drinks bottle.
+  impact: Glass never rots and cuts when broken.
+  disposalTip: Rinse and recycle glass.
+  persistenceYears: 1000
+  persistenceLabelOverride: Indefinite
+  massKg: 0.35
+  volumeLiters: 0.35
+  airFraction: 0.9
+  waterIngressPerMinute: 0.2
+  dragCoefficient: 1
+  dragArea: 0.009
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.05
+  foulingMassGain: 0.1
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: 2404db5f86a34904bafc7840e78248bc, type: 3}
+  prefab: {fileID: 2637080956710705015, guid: aa8c309d846b88a4e920bc11130fbe64, type: 3}

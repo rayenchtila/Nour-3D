@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: fuel_jerrycan
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: fuel_jerrycan
+  displayName: Fuel can
+  category: 3
+  materialName: HDPE and fuel
+  hazard: 2
+  description: A can that carried fuel.
+  impact: Fuel is toxic and poisons fish larvae.
+  disposalTip: Take old fuel cans to hazardous waste.
+  persistenceYears: 450
+  persistenceLabelOverride: 
+  massKg: 0.25
+  volumeLiters: 5.5
+  airFraction: 0.95
+  waterIngressPerMinute: 0.04
+  dragCoefficient: 1.1
+  dragArea: 0.07
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0.03
+  foulingPerMinute: 0.05
+  foulingMassGain: 2
+  scanPoints: 25
+  sortPoints: 120
+  thumbnail: {fileID: 2800000, guid: 3a57ee0fbc97abd47bfea07324e3e5ce, type: 3}
+  prefab: {fileID: 580970902037376416, guid: a3025887c73c9724e850e12517599c67, type: 3}

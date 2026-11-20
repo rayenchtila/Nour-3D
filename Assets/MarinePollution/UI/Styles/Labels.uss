@@ -1,0 +1,14 @@
+/* Signage that is baked into textures for the 3D recovery station (see LabelBaker). */
+.sheet { position: absolute; left: 0; top: 0; width: 1024px; height: 800px; background-color: rgb(8, 24, 33); }
+
+.sign { position: absolute; left: 0; top: 0; width: 1024px; height: 160px; align-items: center; justify-content: center; background-color: rgb(4, 20, 28); border-bottom-width: 6px; border-bottom-color: var(--c-accent); }
+.sign__title { font-size: 78px; letter-spacing: 8px; color: var(--c-text-hi); -unity-text-align: middle-center; -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-Bold.ttf"); }
+.sign__sub { margin-top: 2px; font-size: 26px; letter-spacing: 9px; color: var(--c-accent); -unity-text-align: middle-center; -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-SemiBold.ttf"); }
+
+.lbl { position: absolute; left: 0; width: 512px; height: 128px; align-items: center; justify-content: center; border-bottom-width: 8px; border-bottom-color: rgba(0, 0, 0, 0.22); }
+.lbl__text { font-size: 62px; letter-spacing: 6px; color: rgb(4, 24, 28); -unity-text-align: middle-center; -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-Bold.ttf"); }
+.lbl--plastic { background-color: rgb(61, 139, 255); }
+.lbl--metal { background-color: rgb(159, 179, 191); }
+.lbl--glass { background-color: rgb(63, 195, 128); }
+.lbl--hazard { background-color: rgb(229, 96, 77); }
+.lbl--gear { background-color: rgb(242, 178, 76); }

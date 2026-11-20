@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: rusty_can
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: rusty_can
+  displayName: Steel can
+  category: 1
+  materialName: Tin-plated steel
+  hazard: 0
+  description: A rusted food tin.
+  impact: Rusts, leaches metal and cuts animals.
+  disposalTip: Rinse and recycle it.
+  persistenceYears: 50
+  persistenceLabelOverride: 
+  massKg: 0.06
+  volumeLiters: 0.45
+  airFraction: 0.98
+  waterIngressPerMinute: 0.15
+  dragCoefficient: 1
+  dragArea: 0.01
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0.004
+  foulingPerMinute: 0.05
+  foulingMassGain: 0.2
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: 3f3f784287450974ea483e440983672b, type: 3}
+  prefab: {fileID: 1334581457709417438, guid: b983c9e0587c5ed42aa9f4f150926a72, type: 3}

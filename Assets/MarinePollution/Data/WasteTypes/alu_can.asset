@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: alu_can
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: alu_can
+  displayName: Aluminium can
+  category: 1
+  materialName: Aluminium
+  hazard: 0
+  description: A drinks can.
+  impact: Leaches metals and leaves sharp edges.
+  disposalTip: Empty it and recycle it.
+  persistenceYears: 200
+  persistenceLabelOverride: 
+  massKg: 0.015
+  volumeLiters: 0.34
+  airFraction: 0.985
+  waterIngressPerMinute: 0.25
+  dragCoefficient: 1
+  dragArea: 0.0072
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.06
+  foulingMassGain: 0.2
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: 0175fdbc86da0f944a9038584c7907e6, type: 3}
+  prefab: {fileID: 5419093132924857907, guid: 9635b92bd8e54e1409fa3e34807b804d, type: 3}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: spray_cleaner
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: spray_cleaner
+  displayName: Cleaning spray
+  category: 3
+  materialName: Plastic and chemicals
+  hazard: 1
+  description: A spray bottle with chemicals left.
+  impact: Chemicals are toxic to fish and plankton.
+  disposalTip: Take it to hazardous waste.
+  persistenceYears: 450
+  persistenceLabelOverride: 
+  massKg: 0.35
+  volumeLiters: 0.45
+  airFraction: 0.7
+  waterIngressPerMinute: 0.1
+  dragCoefficient: 1
+  dragArea: 0.012
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0.02
+  foulingPerMinute: 0.07
+  foulingMassGain: 0.2
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: b311ebdf0c6fb4f48b76718dc1fba8a6, type: 3}
+  prefab: {fileID: 3880189847376660252, guid: 673fd8c06f4a7c844b025fd7d442db9c, type: 3}

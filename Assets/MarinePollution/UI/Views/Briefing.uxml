@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="briefing" class="screen menu-screen center">
+        <ui:VisualElement class="mainmenu">
+            <ui:Label class="t-hero mainmenu__title" text="Click START to play" />
+            <ui:Button name="btn-begin" class="btn btn--primary mainmenu__btn" text="START" />
+            <ui:Button name="btn-sound" class="btn mainmenu__btn" text="SOUND: ON" />
+            <ui:Button name="btn-quit" class="btn mainmenu__btn" text="QUIT" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

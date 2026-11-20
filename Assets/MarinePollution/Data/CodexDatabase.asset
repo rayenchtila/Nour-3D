@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19972059c47ee8419f74d9fc213b760, type: 3}
+  m_Name: CodexDatabase
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.CodexDatabase
+  wasteTypes:
+  - {fileID: 11400000, guid: 135ad8fffa7e81047b832ecf225ea2fc, type: 2}
+  - {fileID: 11400000, guid: 8e98cfcb9982bc441862d24c52f84f73, type: 2}
+  - {fileID: 11400000, guid: ae4eadaf59a04a94f9f95c92ef9dedba, type: 2}
+  - {fileID: 11400000, guid: 8f2041717fa20f141b3fa051fa68278b, type: 2}
+  - {fileID: 11400000, guid: 4395292aab62ac240b14b987fb70969f, type: 2}
+  - {fileID: 11400000, guid: 4ef5efa0da7329b418985150eb41432b, type: 2}
+  - {fileID: 11400000, guid: c9822e4d5d83b534b8994fae4f23efe2, type: 2}
+  - {fileID: 11400000, guid: 1d744560a063b6a4bbb02007d73283eb, type: 2}
+  - {fileID: 11400000, guid: c3bb0b5d69467dd4a8833fc6c69c9ce9, type: 2}
+  - {fileID: 11400000, guid: 2b4362fbb91c8c548b3d221573d19930, type: 2}
+  - {fileID: 11400000, guid: 16ff7db1764559542958ef4aad909cb4, type: 2}
+  - {fileID: 11400000, guid: 73071a4efe50a224092b4077fb12901f, type: 2}
+  - {fileID: 11400000, guid: e07823e7f63a43248ab1212d861e0157, type: 2}
+  - {fileID: 11400000, guid: a7cce1afdd3ad6149acf4ac8f06e4c28, type: 2}
+  - {fileID: 11400000, guid: 826b8c73c4de8224ca29fe5d031d836b, type: 2}
+  - {fileID: 11400000, guid: 77c1f72ca365b334fa929e897786d835, type: 2}
+  - {fileID: 11400000, guid: dd19041628b018242aee1f73e3301786, type: 2}
+  - {fileID: 11400000, guid: 11018e32ac7eef94daf1aeb81aaeb165, type: 2}
+  - {fileID: 11400000, guid: 85452665223d3084c8b1e0fbc612848c, type: 2}
+  - {fileID: 11400000, guid: 7763e00481b6be747b1757d17aeca57e, type: 2}
+  - {fileID: 11400000, guid: d9b8e5a5d6cc0d84c9c7045e995e7747, type: 2}
+  - {fileID: 11400000, guid: b31fc55f1b1f35d40b584a72d7976340, type: 2}
+  - {fileID: 11400000, guid: 7b6332e0ac9d9124db484a596ea12be5, type: 2}
+  - {fileID: 11400000, guid: c2babd9753040ec4586317724e65c2fd, type: 2}
+  - {fileID: 11400000, guid: 691ad420c3a738045a21a1fd3e5558f2, type: 2}
+  topics:
+  - id: topic_leak
+    title: Leaking drums
+    section: Hazards
+    summary: Dumped drums leak into the sea.
+    body: Chemicals spread faster than a diver swims.
+    keyFact: Seal the leak first.
+    image: {fileID: 2800000, guid: b14db7345c383fe42a03441bc97650a2, type: 3}
+  - id: topic_oil
+    title: Oil spills
+    section: Hazards
+    summary: Oil spreads in a thin surface film.
+    body: The film blocks light and oxygen.
+    keyFact: Sorbent soaks oil off the surface.
+    image: {fileID: 2800000, guid: 83f43e1cc5c20f844b8fd0e7ab835991, type: 3}
+  - id: topic_ghostnet
+    title: Ghost nets
+    section: Hazards
+    summary: Lost nets keep catching animals.
+    body: They trap fish and turtles for years.
+    keyFact: Cut only the lines holding the animal.
+    image: {fileID: 2800000, guid: e5383d0165cce9647b596be813379e54, type: 3}
+  - id: topic_microplastics
+    title: Microplastics
+    section: Hazards
+    summary: Plastic pieces under 5 millimetres.
+    body: Plastic breaks down but never disappears.
+    keyFact: One piece removed stops thousands.
+    image: {fileID: 2800000, guid: c2579529504b4574fa9ee94b1d3d4245, type: 3}
+  - id: topic_bleaching
+    title: Coral bleaching
+    section: Ecosystem
+    summary: Stressed corals lose their algae.
+    body: Corals turn pale and can starve.
+    keyFact: Less pollution helps reefs survive.
+    image: {fileID: 2800000, guid: d393961c96631e243a15c8a9fe455438, type: 3}
+  - id: topic_turtle
+    title: Green sea turtle
+    section: Wildlife
+    summary: A long-lived sea reptile.
+    body: Nets stop turtles reaching the air.
+    keyFact: Report entangled animals to a rescue.
+    image: {fileID: 2800000, guid: dd19dd531055dfa4aa86d5b380ec7fce, type: 3}
+  - id: topic_bioaccumulation
+    title: Bioaccumulation
+    section: Ecosystem
+    summary: Pollutants build up along the food chain.
+    body: Predators end up with the highest doses.
+    keyFact: Cut pollution at the source.
+    image: {fileID: 2800000, guid: 653c9f2af64c2c547b019f1db0be0d7b, type: 3}

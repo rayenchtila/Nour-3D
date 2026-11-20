@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65d66756ae7fd3479964f2a6fb0c347, type: 3}
+  m_Name: m3_leaks
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.MissionDefinition
+  id: m3_leaks
+  title: Stop the leak
+  briefing: 'Press 3: seal the leaks.'
+  completionNote: The source is stopped.
+  lesson: Stop the source first, then clean up.
+  objectives:
+  - id: seal
+    type: 2
+    description: Seal the leaking drums
+    target: 3
+    asPercent: 0
+  unlocksTool: 1
+  toolToUnlock: 2
+  completionBonus: 350
+  codexUnlocksOnStart: []
+  guidanceMarkerId: leak

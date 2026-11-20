@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c0408e41c9f07947b99b96a39a8967e, type: 3}
+  m_Name: AudioBank
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.AudioBank
+  sfx:
+  - key: grab
+    clips:
+    - {fileID: 8300000, guid: 8346af5cfe12ac447870d309043c4355, type: 3}
+    volume: 0.9
+    pitchVariation: 0.08
+    spatialBlend: 0.85
+  - key: drop
+    clips:
+    - {fileID: 8300000, guid: 972756284bc97bb4b9db6f57c15a26c0, type: 3}
+    volume: 0.9
+    pitchVariation: 0.1
+    spatialBlend: 0.85
+  - key: sort_ok
+    clips:
+    - {fileID: 8300000, guid: b35fa7c76ea57df41809be0e3b815c37, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    spatialBlend: 0.6
+  - key: sort_bad
+    clips:
+    - {fileID: 8300000, guid: 5b1ac24e69c8cd044b1b2f470d60e27a, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    spatialBlend: 0.6
+  - key: scan_done
+    clips:
+    - {fileID: 8300000, guid: dc7e9ac4e17c77945b6bae5957568fb4, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    spatialBlend: 0
+  - key: seal_done
+    clips:
+    - {fileID: 8300000, guid: a921cea8109ccf64b8b70cd22e1436c8, type: 3}
+    volume: 0.9
+    pitchVariation: 0.03
+    spatialBlend: 0.7
+  - key: net_cut
+    clips:
+    - {fileID: 8300000, guid: 329098daa5926f74081459a616c930bc, type: 3}
+    volume: 0.9
+    pitchVariation: 0.06
+    spatialBlend: 0.8
+  - key: turtle_free
+    clips:
+    - {fileID: 8300000, guid: 2f0591d71d7f7624380084e4f20836aa, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    spatialBlend: 0.4
+  - key: mission_start
+    clips:
+    - {fileID: 8300000, guid: 0731a7804b750f0458759baecff57d80, type: 3}
+    volume: 0.65
+    pitchVariation: 0
+    spatialBlend: 0
+  - key: mission_done
+    clips:
+    - {fileID: 8300000, guid: ce306184aa42ead4abf6a31f8a97ac47, type: 3}
+    volume: 0.75
+    pitchVariation: 0
+    spatialBlend: 0
+  - key: dive_start
+    clips:
+    - {fileID: 8300000, guid: b77a0361d6ff7364b9bcd672d8893e4b, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+    spatialBlend: 0
+  - key: splash
+    clips:
+    - {fileID: 8300000, guid: 4a32d76842a49ec4ca6101564a908d7f, type: 3}
+    volume: 1
+    pitchVariation: 0.07
+    spatialBlend: 0.85
+  - key: tool_switch
+    clips:
+    - {fileID: 8300000, guid: d99cd131f8d814442b55a3ba00799787, type: 3}
+    volume: 0.6
+    pitchVariation: 0.05
+    spatialBlend: 0
+  - key: ui_click
+    clips:
+    - {fileID: 8300000, guid: 9dfa95ccadf48ac4d90437d2eae13157, type: 3}
+    volume: 0.6
+    pitchVariation: 0.02
+    spatialBlend: 0
+  - key: ui_hover
+    clips:
+    - {fileID: 8300000, guid: f6ccd55e1bd093e43a454abbd007270a, type: 3}
+    volume: 0.35
+    pitchVariation: 0.02
+    spatialBlend: 0
+  - key: quiz_right
+    clips:
+    - {fileID: 8300000, guid: 5aebeb4d21a4e5e40962b6d4f8aa7c7b, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    spatialBlend: 0
+  - key: quiz_wrong
+    clips:
+    - {fileID: 8300000, guid: 406eb934ba5579549a66ef375f046bcb, type: 3}
+    volume: 0.7
+    pitchVariation: 0
+    spatialBlend: 0
+  ambientLoop: {fileID: 8300000, guid: e1ee280535ae9774ebf915fde54ba24b, type: 3}
+  surfaceLoop: {fileID: 8300000, guid: b1ff29101201e61479930fde99c01f63, type: 3}
+  breathLoop: {fileID: 8300000, guid: f07c1ad7345955b4e88055fb03f71ecf, type: 3}
+  scanLoop: {fileID: 8300000, guid: 3be1953a264dd3d4e9d1e0c53dcf9c51, type: 3}
+  skimLoop: {fileID: 8300000, guid: 7fb8c3f40f411574c9aca4b2e1477cdd, type: 3}
+  sealLoop: {fileID: 8300000, guid: 05d742032491ef9429961eda2b93635b, type: 3}
+  cutLoop: {fileID: 8300000, guid: 921e07a5fe9a808499dfc38d4a8819e0, type: 3}

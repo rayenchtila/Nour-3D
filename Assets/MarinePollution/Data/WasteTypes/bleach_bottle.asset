@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: bleach_bottle
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: bleach_bottle
+  displayName: Bleach bottle
+  category: 3
+  materialName: HDPE and bleach
+  hazard: 2
+  description: A bottle that held strong bleach.
+  impact: Bleach is toxic and damages coral.
+  disposalTip: Take leftovers to hazardous waste.
+  persistenceYears: 450
+  persistenceLabelOverride: 
+  massKg: 0.12
+  volumeLiters: 1.9
+  airFraction: 0.93
+  waterIngressPerMinute: 0.1
+  dragCoefficient: 1.1
+  dragArea: 0.03
+  uprightTorque: 0.1
+  heavy: 0
+  leachPerSecond: 0.03
+  foulingPerMinute: 0.07
+  foulingMassGain: 2
+  scanPoints: 25
+  sortPoints: 120
+  thumbnail: {fileID: 2800000, guid: 459e5cfa0e1e12e42b778ebc956e9013, type: 3}
+  prefab: {fileID: 4943188312180501940, guid: 5dff5118292cca846a70b2380d58bcb3, type: 3}

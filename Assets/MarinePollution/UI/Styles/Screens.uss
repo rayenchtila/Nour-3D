@@ -1,0 +1,109 @@
+/* Full-screen views: briefing, pause, codex, quiz, results ---------------- */
+
+.scrim { background-color: var(--c-scrim); }
+
+/* Until a controller shows them, every view except the start screen is hidden. Nothing runs in the Editor's Game view before Play,
+   so without this all the views were drawn on top of each other there (and for a frame at the start of Play). */
+#pause { display: none; }
+#codex { display: none; }
+#quiz { display: none; }
+#results { display: none; }
+
+/* Start screen: one centred column over the whole view */
+/* Before Play (the Editor's Game view) there is no running underwater scene behind the menu, so its backdrop is solid; BriefingController
+   adds is-live while playing and the menu then sits over the live view. */
+.menu-screen { background-color: rgb(4, 17, 26); }
+.menu-screen.is-live { background-color: rgba(3, 12, 18, 0.5); }
+.mainmenu {
+    align-items: center;
+    padding: 40px 80px 46px 80px;
+    background-color: rgba(3, 14, 21, 0.66);
+    border-width: 1px; border-color: var(--c-line);
+    border-radius: 14px;
+}
+.mainmenu__title { font-size: 60px; -unity-text-align: upper-center; margin-bottom: 40px; }
+.mainmenu__btn { width: 360px; height: 60px; margin-bottom: 14px; font-size: 21px; }
+.mainmenu__btn.is-off { color: var(--c-text-low); }
+
+/* Centered dialogs (pause, quiz) */
+.center { align-items: center; justify-content: center; }
+.dialog { width: 600px; padding: 30px 34px 28px 34px; background-color: var(--c-panel-solid); border-width: 1px; border-color: var(--c-line-strong); border-radius: 8px; }
+.pause-title { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 26px; }
+.pause-title__icon { width: 54px; height: 54px; margin-right: 20px; margin-top: 7px; }
+.pause-title__text { font-size: 58px; letter-spacing: 7px; }
+.menu > .btn { margin-bottom: 10px; }
+.settings { margin-top: 8px; }
+.setting { flex-direction: row; align-items: center; justify-content: space-between; height: 40px; }
+.setting__label { font-size: 16px; color: var(--c-text-hi); }
+
+/* Codex */
+.codex { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; }
+.codex__panel { width: 1500px; height: 860px; flex-direction: row; background-color: var(--c-panel-solid); border-width: 1px; border-color: var(--c-line-strong); border-radius: 8px; overflow: hidden; }
+.codex__side { width: 470px; border-right-width: 1px; border-right-color: var(--c-line); padding: 26px 0 0 0; }
+.codex__head { padding: 0 28px 16px 28px; flex-direction: row; align-items: flex-end; justify-content: space-between; }
+.codex__count { font-size: 14px; color: var(--c-text-mid); }
+.codex__list { flex-grow: 1; padding: 0 12px 16px 12px; }
+.cx-section { margin: 18px 16px 8px 16px; }
+.cx-row { height: 40px; padding: 0 16px 0 14px; margin-bottom: 2px; flex-direction: row; align-items: center; border-left-width: 3px; border-left-color: rgba(0,0,0,0); border-radius: 3px; }
+.cx-row:hover { background-color: rgba(255, 255, 255, 0.05); }
+.cx-row.is-selected { background-color: var(--c-accent-dim); border-left-color: var(--c-accent); }
+.cx-row__name { flex-grow: 1; font-size: 16px; color: var(--c-text-hi); }
+.cx-row.is-locked .cx-row__name { color: var(--c-text-low); }
+.cx-row__glyph { width: 24px; height: 24px; margin-right: 12px; flex-shrink: 0; }
+.codex__detail { flex-grow: 1; padding: 32px 40px 28px 40px; }
+.cx-top { flex-direction: row; }
+.cx-image { width: 300px; height: 300px; flex-shrink: 0; border-width: 1px; border-color: var(--c-line); border-radius: 4px; background-color: var(--c-ink-950); -unity-background-scale-mode: scale-to-fit; }
+.cx-info { flex-grow: 1; margin-left: 32px; }
+.cx-title { margin-top: 6px; }
+.cx-summary { margin-top: 14px; font-size: 22px; color: var(--c-text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-facts { margin-top: 20px; }
+.cx-fact { flex-direction: row; height: 28px; align-items: center; border-bottom-width: 1px; border-bottom-color: var(--c-line); }
+.cx-fact__label { width: 160px; }
+.cx-fact__value { font-size: 18px; color: var(--c-text-hi); }
+.cx-block { margin-top: 26px; }
+.cx-block__body { margin-top: 8px; font-size: 21px; color: var(--c-text-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* an entry that is not done yet: only its information, big and white (the list already says "Not done yet" with a red cross) */
+.cx-locked { align-items: center; justify-content: center; flex-grow: 1; }
+.cx-locked__column { width: 100%; max-width: 880px; }
+.cx-locked__lead { font-size: 34px; color: var(--c-text-hi); white-space: normal; -unity-font-definition: url("../../ThirdParty/Fonts/Barlow-SemiBold.ttf"); }
+.cx-locked__body { margin-top: 28px; font-size: 25px; color: var(--c-text-hi); white-space: normal; }
+.cx-persist { margin-top: 8px; }
+#cx-persist-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-footer { margin-top: auto; flex-direction: row; align-items: center; justify-content: flex-end; }
+
+/* Quiz */
+.dialog--wide { width: 940px; }
+.qz-prompt { margin-top: 8px; font-size: 26px; }
+.qz-options { margin-top: 22px; }
+.qz-opt { height: 56px; margin-bottom: 10px; padding: 0 20px; flex-direction: row; align-items: center; border-width: 1px; border-color: var(--c-line-strong); border-radius: 5px; background-color: rgba(255, 255, 255, 0.03); transition-property: background-color, border-color; transition-duration: 0.12s; }
+.qz-opt:hover { background-color: rgba(255, 255, 255, 0.09); }
+.qz-opt:focus { border-color: var(--c-accent); }
+.qz-opt__letter { margin-right: 18px; }
+.qz-opt__text { flex-grow: 1; font-size: 18px; color: var(--c-text-hi); }
+.qz-opt.is-correct { border-color: var(--c-ok); background-color: rgba(95, 211, 141, 0.12); }
+.qz-opt.is-wrong { border-color: var(--c-danger); background-color: rgba(229, 96, 77, 0.12); }
+.qz-opt.is-dim { opacity: 0.45; }
+.qz-feedback { margin-top: 6px; padding: 14px 18px; border-left-width: 3px; border-left-color: var(--c-accent); background-color: rgba(255, 255, 255, 0.04); border-radius: 3px; }
+.qz-actions { margin-top: 20px; flex-direction: row; align-items: center; justify-content: space-between; }
+
+/* Results */
+.results__panel { width: 1480px; height: 820px; flex-direction: row; background-color: var(--c-panel-solid); border-width: 1px; border-color: var(--c-line-strong); border-radius: 8px; overflow: hidden; }
+.results__hero { width: 520px; padding: 48px 44px; border-right-width: 1px; border-right-color: var(--c-line); }
+.results__body { flex-grow: 1; padding: 44px 48px 36px 48px; }
+.rs-rank { margin-top: 10px; font-size: 54px; }
+.rs-score { margin-top: 26px; font-size: 96px; color: var(--c-text-hi); -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-Bold.ttf"); }
+.rs-score-sub { margin-top: -4px; }
+.rs-rows { margin-top: 12px; }
+.rs-row { flex-direction: row; justify-content: space-between; align-items: center; height: 34px; border-bottom-width: 1px; border-bottom-color: var(--c-line); }
+.rs-row__label { font-size: 16px; color: var(--c-text-mid); }
+.rs-row__value { font-size: 18px; color: var(--c-text-hi); -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-SemiBold.ttf"); }
+.rs-health { margin-top: 12px; flex-direction: row; align-items: stretch; }
+.rs-health__col { flex-grow: 1; }
+.rs-health__col--b { margin-left: 28px; }
+.rs-health__num { font-size: 52px; margin: 2px 0 8px 0; -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-Bold.ttf"); }
+.rs-list { margin-top: 10px; }
+.rs-item { flex-direction: row; margin-bottom: 8px; }
+.rs-item__n { width: 28px; color: var(--c-accent); font-size: 15px; -unity-font-definition: url("../../ThirdParty/Fonts/BarlowSemiCondensed-SemiBold.ttf"); }
+.rs-item__t { flex-grow: 1; flex-shrink: 1; font-size: 16px; color: var(--c-text-mid); }
+.results__actions { margin-top: auto; flex-direction: row; }
+.results__actions > .btn { margin-right: 12px; }

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: tyre
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: tyre
+  displayName: Tyre
+  category: 4
+  materialName: Vulcanised rubber
+  hazard: 1
+  description: An old car tyre.
+  impact: Smothers habitat and sheds rubber.
+  disposalTip: Take tyres to a recycling scheme.
+  persistenceYears: 100
+  persistenceLabelOverride: Decades to centuries
+  massKg: 7.5
+  volumeLiters: 6
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1.1
+  dragArea: 0.2
+  uprightTorque: 0
+  heavy: 1
+  leachPerSecond: 0.004
+  foulingPerMinute: 0.03
+  foulingMassGain: 0.05
+  scanPoints: 25
+  sortPoints: 150
+  thumbnail: {fileID: 2800000, guid: fc5a3e1d602a0214a90383bcbd4b83c6, type: 3}
+  prefab: {fileID: 3416261691530392885, guid: a312d121b8db964488dabdafae881dd7, type: 3}

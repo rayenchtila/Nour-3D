@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: rope_coil
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: rope_coil
+  displayName: Rope & line
+  category: 4
+  materialName: Polypropylene / nylon
+  hazard: 1
+  description: Tangled rope and fishing line.
+  impact: Nearly invisible line cuts into animals.
+  disposalTip: Recover it. Use port collection bins.
+  persistenceYears: 600
+  persistenceLabelOverride: 
+  massKg: 0.25
+  volumeLiters: 0.25
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1.1
+  dragArea: 0.03
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.08
+  foulingMassGain: 0.4
+  scanPoints: 25
+  sortPoints: 120
+  thumbnail: {fileID: 2800000, guid: f8210cd013677164fb9715bacedbf24a, type: 3}
+  prefab: {fileID: 3609999365498119777, guid: 49d1e032be316b84485b6db81d5bf395, type: 3}

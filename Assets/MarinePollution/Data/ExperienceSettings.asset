@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd3b4be36b6e035478621a1bd272617a, type: 3}
+  m_Name: ExperienceSettings
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.ExperienceSettings
+  areaCenter: {x: 0, y: 0}
+  areaRadius: 92
+  boundarySoftWidth: 16
+  waterLevel: 0
+  currentDirection: {x: 0.82, y: 0.57}
+  currentSpeed: 0.16
+  surfaceDriftBoost: 1.8
+  eddyStrength: 0.12
+  eddyScale: 0.014
+  tideStrength: 0.45
+  tidePeriod: 80
+  pollutionTimeScale: 6
+  oilTimeScale: 0.06
+  toxinDecayPerSecond: 0.0035
+  oilWeatheringPerSecond: 0.0004
+  toxinDiffusion: 1.3
+  oilDiffusion: 0.8
+  foulingTimeScale: 4
+  waterlogTimeScale: 3
+  oceanHealthTarget: 70
+  ecosystemRecoveryRate: 0.035
+  ecosystemDamageRate: 0.02
+  interactRange: 3.4
+  scanSeconds: 1.1
+  cutSeconds: 2
+  sealSeconds: 3
+  skimRadius: 3.2
+  skimRatePerSecond: 5.5
+  scanPoints: 25
+  sortCorrectPoints: 100
+  sortWrongPoints: -40
+  leakSealedPoints: 250
+  animalFreedPoints: 600
+  oilFullyRemovedPoints: 500
+  quizCorrectPoints: 80
+  silverRankFraction: 0.45
+  goldRankFraction: 0.7
+  maxPossibleScore: 14780

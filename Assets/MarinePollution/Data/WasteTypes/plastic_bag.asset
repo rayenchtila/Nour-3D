@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: plastic_bag
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: plastic_bag
+  displayName: Plastic bag
+  category: 0
+  materialName: Polyethylene film
+  hazard: 1
+  description: A thin carrier bag.
+  impact: Turtles mistake bags for jellyfish.
+  disposalTip: Refuse, reuse or return it.
+  persistenceYears: 20
+  persistenceLabelOverride: 
+  massKg: 0.009
+  volumeLiters: 0.0102
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1.2
+  dragArea: 0.06
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.15
+  foulingMassGain: 1.2
+  scanPoints: 25
+  sortPoints: 100
+  thumbnail: {fileID: 2800000, guid: a4953f983e19e964e8fd1b2cf8c9b2e7, type: 3}
+  prefab: {fileID: 6386333184637901561, guid: 695000dfc6df1ad44a512f26434ef8f9, type: 3}

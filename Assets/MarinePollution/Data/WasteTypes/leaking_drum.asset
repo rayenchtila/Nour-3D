@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: leaking_drum
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: leaking_drum
+  displayName: Corroded drum
+  category: 3
+  materialName: Steel and chemicals
+  hazard: 2
+  description: A dumped industrial drum.
+  impact: Rusting steel leaks chemicals into the sea.
+  disposalTip: Report drums. Do not move them.
+  persistenceYears: 50
+  persistenceLabelOverride: 
+  massKg: 85
+  volumeLiters: 110
+  airFraction: 0.5
+  waterIngressPerMinute: 0.5
+  dragCoefficient: 1.1
+  dragArea: 0.3
+  uprightTorque: 0
+  heavy: 1
+  leachPerSecond: 0
+  foulingPerMinute: 0.04
+  foulingMassGain: 0.1
+  scanPoints: 25
+  sortPoints: 200
+  thumbnail: {fileID: 2800000, guid: 9625a8bae6a204540b33ee6733ec534d, type: 3}
+  prefab: {fileID: 6190919490598930683, guid: a0a6a15b75e5d4247953f9939c00554b, type: 3}

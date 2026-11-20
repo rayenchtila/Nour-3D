@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="quiz" class="screen scrim center">
+        <ui:VisualElement class="dialog dialog--wide">
+            <ui:VisualElement class="row" style="justify-content: space-between;">
+                <ui:Label class="t-micro c-accent" text="KNOWLEDGE CHECK" />
+                <ui:Label name="qz-progress" class="t-micro" text="QUESTION 1 OF 5" />
+            </ui:VisualElement>
+            <ui:Label name="qz-prompt" class="qz-prompt t-semibold" text="" />
+            <ui:VisualElement name="qz-options" class="qz-options">
+                <ui:Button name="qz-opt-0" class="qz-opt"><ui:Label class="keycap qz-opt__letter" text="A" /><ui:Label name="qz-opt-0-text" class="qz-opt__text" text="" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="qz-opt-1" class="qz-opt"><ui:Label class="keycap qz-opt__letter" text="B" /><ui:Label name="qz-opt-1-text" class="qz-opt__text" text="" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="qz-opt-2" class="qz-opt"><ui:Label class="keycap qz-opt__letter" text="C" /><ui:Label name="qz-opt-2-text" class="qz-opt__text" text="" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="qz-opt-3" class="qz-opt"><ui:Label class="keycap qz-opt__letter" text="D" /><ui:Label name="qz-opt-3-text" class="qz-opt__text" text="" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="qz-feedback" class="qz-feedback hidden">
+                <ui:Label name="qz-verdict" class="t-micro c-accent" text="" />
+                <ui:Label name="qz-explain" class="t-body" text="" style="margin-top: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="qz-actions">
+                <ui:Button name="btn-skip" class="btn btn--quiet" text="SKIP KNOWLEDGE CHECK" />
+                <ui:Button name="btn-next" class="btn btn--primary" text="NEXT" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

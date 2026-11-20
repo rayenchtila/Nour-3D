@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: refuse_bag
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: refuse_bag
+  displayName: Refuse bag
+  category: 0
+  materialName: Polyethylene film
+  hazard: 1
+  description: A bin bag full of rubbish.
+  impact: Bursts open and spreads its contents.
+  disposalTip: Use the bin service.
+  persistenceYears: 20
+  persistenceLabelOverride: 
+  massKg: 2.5
+  volumeLiters: 4
+  airFraction: 0.5
+  waterIngressPerMinute: 0.12
+  dragCoefficient: 1.2
+  dragArea: 0.12
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0.01
+  foulingPerMinute: 0.08
+  foulingMassGain: 0.2
+  scanPoints: 25
+  sortPoints: 120
+  thumbnail: {fileID: 2800000, guid: d8d1a4e559586ad499e7d8047f510277, type: 3}
+  prefab: {fileID: 1324967896523961306, guid: a6df1a82629d5cd48a7af91005fa2955, type: 3}

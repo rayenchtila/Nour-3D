@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae088d152c96c064aadbc4ae84efcd47, type: 3}
+  m_Name: net_remnant
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.WasteType
+  id: net_remnant
+  displayName: Fishing net
+  category: 4
+  materialName: Nylon / polyethylene netting
+  hazard: 2
+  description: Part of an abandoned net.
+  impact: Ghost nets keep trapping animals for years.
+  disposalTip: Report lost nets. Use port collection.
+  persistenceYears: 600
+  persistenceLabelOverride: 
+  massKg: 0.1
+  volumeLiters: 0.09
+  airFraction: 0
+  waterIngressPerMinute: 0
+  dragCoefficient: 1.3
+  dragArea: 0.08
+  uprightTorque: 0
+  heavy: 0
+  leachPerSecond: 0
+  foulingPerMinute: 0.1
+  foulingMassGain: 0.6
+  scanPoints: 25
+  sortPoints: 130
+  thumbnail: {fileID: 2800000, guid: 5cc80b6c8e10ca0429e6338f4722c95f, type: 3}
+  prefab: {fileID: 1699151280658311573, guid: 9fad7eb2b7cf78744811da6acaceb246, type: 3}

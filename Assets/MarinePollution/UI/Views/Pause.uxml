@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:mp="OceanDiscovery.Pollution.UI" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="pause" class="screen scrim center">
+        <ui:VisualElement class="dialog">
+            <ui:VisualElement class="pause-title">
+                <mp:PauseIcon name="pause-icon" class="pause-title__icon" />
+                <ui:Label name="pause-title" class="t-display pause-title__text" text="PAUSED" />
+            </ui:VisualElement>
+            <ui:VisualElement class="menu">
+                <ui:Button name="btn-resume" class="btn btn--primary" text="RESUME DIVE" />
+                <ui:Button name="btn-codex" class="btn" text="INFORMATIONS" />
+                <ui:Button name="btn-restart" class="btn" text="RESTART DIVE" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rule" />
+            <ui:Label class="t-micro" text="SETTINGS" />
+            <ui:VisualElement class="settings">
+                <ui:VisualElement class="setting">
+                    <ui:Label class="setting__label" text="Master volume" />
+                    <ui:VisualElement class="stepper">
+                        <ui:Button name="vol-dec" class="btn btn--small" text="−" />
+                        <ui:VisualElement name="vol-segs" class="stepper__segments" />
+                        <ui:Button name="vol-inc" class="btn btn--small" text="+" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="setting">
+                    <ui:Label class="setting__label" text="Look sensitivity" />
+                    <ui:VisualElement class="stepper">
+                        <ui:Button name="sens-dec" class="btn btn--small" text="−" />
+                        <ui:VisualElement name="sens-segs" class="stepper__segments" />
+                        <ui:Button name="sens-inc" class="btn btn--small" text="+" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="setting">
+                    <ui:Label class="setting__label" text="Invert vertical look" />
+                    <ui:Button name="sw-invert" class="switch" text="OFF" />
+                </ui:VisualElement>
+                <ui:VisualElement class="setting">
+                    <ui:Label class="setting__label" text="Show pollution map" />
+                    <ui:Button name="sw-map" class="switch is-on" text="ON" />
+                </ui:VisualElement>
+                <ui:VisualElement class="setting">
+                    <ui:Label class="setting__label" text="Show debris markers" />
+                    <ui:Button name="sw-markers" class="switch is-on" text="ON" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="rule" />
+            <ui:Button name="btn-quit" class="btn btn--quiet" text="QUIT" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

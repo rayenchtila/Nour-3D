@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="codex" class="screen scrim center">
+        <ui:VisualElement class="codex__panel">
+            <ui:VisualElement class="codex__side">
+                <ui:VisualElement class="codex__head">
+                    <ui:Label class="t-heading" text="What you have found" />
+                    <ui:Label name="cx-count" class="codex__count" text="0 / 0" />
+                </ui:VisualElement>
+                <ui:ScrollView name="cx-list" class="codex__list" mode="Vertical" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="codex__detail">
+                <ui:VisualElement name="cx-content">
+                    <ui:VisualElement class="cx-top">
+                        <ui:VisualElement name="cx-image" class="cx-image" />
+                        <ui:VisualElement class="cx-info">
+                            <ui:Label name="cx-title" class="t-display cx-title" text="" />
+                            <ui:Label name="cx-summary" class="cx-summary" text="" />
+                            <ui:VisualElement name="cx-facts" class="cx-facts" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="cx-persist-block" class="cx-block">
+                        <ui:Label class="t-micro" text="HOW LONG IT LASTS" />
+                        <ui:VisualElement class="meter meter--tall cx-persist"><ui:VisualElement name="cx-persist-fill" class="meter__fill" /></ui:VisualElement>
+                        <ui:Label name="cx-persist-note" class="t-small" text="" style="margin-top: 6px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="cx-block">
+                        <ui:Label name="cx-body-title" class="t-micro" text="WHY IT MATTERS" />
+                        <ui:Label name="cx-body" class="cx-block__body" text="" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="cx-block">
+                        <ui:Label name="cx-tip-title" class="t-micro" text="WHAT TO DO" />
+                        <ui:Label name="cx-tip" class="cx-block__body" text="" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="cx-locked" class="cx-locked hidden">
+                    <ui:VisualElement class="cx-locked__column">
+                        <ui:Label name="cx-locked-lead" class="cx-locked__lead" text="" />
+                        <ui:Label name="cx-locked-body" class="cx-locked__body" text="" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="cx-footer">
+                    <ui:Button name="btn-close" class="btn btn--danger" text="CLOSE" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

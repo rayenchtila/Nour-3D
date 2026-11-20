@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4a3ecf3f0728141b5f540fb1cc857a, type: 3}
+  m_Name: QuizBank
+  m_EditorClassIdentifier: OceanDiscovery.Pollution::OceanDiscovery.Pollution.QuizBank
+  questions:
+  - prompt: Which litter do sea turtles most often mistake for food?
+    options:
+    - Glass bottles
+    - Plastic bags that look like jellyfish
+    - Aluminium cans
+    - Old tyres
+    correctIndex: 1
+    explanation: Drifting bags look like jellyfish, a favourite turtle food. Swallowed plastic can block the gut and cause starvation.
+    codexId: 
+  - prompt: You find a leaking drum beside a drifting bottle. What do you do first?
+    options:
+    - Pick up the bottle
+    - Seal the leak
+    - Take a photo and leave
+    - Skim the oil
+    correctIndex: 1
+    explanation: Stop the source first. Otherwise the pollution is replaced as fast as you clean it up.
+    codexId: 
+  - prompt: Why is a floating oil slick so harmful to the reef below?
+    options:
+    - It warms the water
+    - It blocks light and oxygen and is toxic
+    - It feeds the corals
+    - It dissolves in minutes
+    correctIndex: 1
+    explanation: The film cuts sunlight and oxygen exchange and is poisonous if swallowed or absorbed.
+    codexId: 
+  - prompt: What are microplastics?
+    options:
+    - Plastic pieces smaller than 5 mm
+    - Very small plastic bags
+    - Bottle caps
+    - Plastic made by fish
+    correctIndex: 0
+    explanation: Plastic breaks into ever smaller pieces. Microplastics are eaten by plankton and fish and cannot be collected by hand.
+    codexId: 
+  - prompt: What happens when stressed corals lose their algae?
+    options:
+    - They grow faster
+    - They bleach and can starve
+    - They turn green
+    - They move to deeper water
+    correctIndex: 1
+    explanation: The algae give corals colour and most of their energy. Without them the coral turns white and can die if the stress continues.
+    codexId: 
+  - prompt: Why are abandoned nets called 'ghost nets'?
+    options:
+    - They glow in the dark
+    - They keep catching animals after they are lost
+    - They are made of cloth
+    - They are invisible to boats
+    correctIndex: 1
+    explanation: Lost nets keep fishing on their own for years, trapping fish, turtles and seabirds.
+    codexId: 
+  - prompt: About how long can a plastic bottle last in the sea, by common estimates?
+    options:
+    - A few weeks
+    - A year
+    - Around 450 years
+    - One day
+    correctIndex: 2
+    explanation: Plastic does not rot. It breaks into smaller and smaller pieces that stay in the environment for centuries.
+    codexId: 
+  - prompt: Which action does the most to stop marine litter?
+    options:
+    - Reduce single-use items and dispose of waste properly
+    - 'Throw it in the sea: it will dissolve'
+    - Burn plastic on the beach
+    - Bury waste at the shoreline
+    correctIndex: 0
+    explanation: Prevention beats clean-up. Using less and disposing correctly stops litter reaching the water.
+    codexId: 
+  - prompt: Why do some pollutants concentrate in top predators?
+    options:
+    - Predators drink more water
+    - 'Bioaccumulation: toxins build up along the food chain'
+    - Predators are warmer
+    - Predators live deeper
+    correctIndex: 1
+    explanation: Pollutants absorbed by small organisms are passed on and concentrate in the animals that eat them.
+    codexId: 
+  - prompt: Where does most marine litter come from?
+    options:
+    - 'Land: rivers, drains and wind carry it to the sea'
+    - Cruise ships only
+    - Sea creatures
+    - Volcanoes
+    correctIndex: 0
+    explanation: Studies commonly estimate that around 80% of marine litter starts on land, carried by rivers, drains and wind.
+    codexId: 
+  questionsPerRun: 5
