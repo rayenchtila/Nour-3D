@@ -71,8 +71,10 @@ namespace OceanDiscovery.Pollution.EditorTools
                 lib.BuildSurfaceProps();
                 lib.BuildDiver();
                 lib.BuildBoat();
+                lib.BuildXRHands();
                 AudioBuilder.Build(lib);
                 InputBuilder.Build(lib);
+                XRInputBuilder.Build(lib);
                 UiAssets.Build();
                 // Creating a scene unloads unreferenced assets: persist everything first so no reference is lost.
                 AssetDatabase.SaveAssets();

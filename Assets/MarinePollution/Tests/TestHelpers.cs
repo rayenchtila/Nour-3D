@@ -24,10 +24,15 @@ namespace OceanDiscovery.Pollution.Tests
         /// <summary>Set to true before <see cref="LoadScene"/> to start the scene in the over-the-shoulder view (reset after every load).</summary>
         public static bool ThirdPersonViewForNextLoad;
 
+        /// <summary>Set to true before <see cref="LoadScene"/> to let the scene start in VR (needs virtual XR devices); every other test runs on the desktop rig.</summary>
+        public static bool XRForNextLoad;
+
         public static IEnumerator LoadScene()
         {
             // the classic first-person view keeps the head-aimed tests exact; third-person tests ask for it explicitly
             ThirdPersonCamera.DefaultMode = ThirdPersonViewForNextLoad ? CameraViewMode.ThirdPerson : CameraViewMode.FirstPerson;
+            // a headset that happens to be plugged into the test machine must not turn the desktop tests into VR tests
+            XRPlayerRig.DefaultMode = XRForNextLoad ? XRPlayMode.Auto : XRPlayMode.Desktop;
 #if UNITY_EDITOR
             var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
 #else

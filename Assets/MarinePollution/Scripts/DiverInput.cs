@@ -28,6 +28,22 @@ namespace OceanDiscovery.Pollution
 
         public void Configure(InputActionAsset asset) => actions = asset;
 
+        /// <summary>True while the XR controller bindings (and only those) drive the gameplay actions.</summary>
+        public bool XRBindingsActive { get; private set; }
+
+        /// <summary>
+        /// Switches the gameplay actions between the desktop schemes (keyboard + mouse, gamepad) and the XR controllers. In VR the keyboard and
+        /// mouse belong to the headset simulator, so only bindings in the "XR" control group stay live.
+        /// </summary>
+        public void SetXRBindings(bool xr)
+        {
+            XRBindingsActive = xr;
+            Bind();
+            if (runtimeActions == null) return;
+            if (xr) runtimeActions.bindingMask = InputBinding.MaskByGroup("XR");
+            else runtimeActions.bindingMask = null;
+        }
+
         void Awake() => Bind();
 
         void OnEnable()

@@ -65,6 +65,16 @@ namespace OceanDiscovery.Pollution
         float airTime;
         readonly RaycastHit[] groundHits = new RaycastHit[8];
 
+        /// <summary>
+        /// True while a headset drives <see cref="Head"/> (XR): look input and the neck animation are skipped and yaw / pitch are read back from
+        /// the head, so swimming and walking still go where the player looks.
+        /// </summary>
+        public bool ExternalHead { get; set; }
+        /// <summary>Height of the eyes above the body origin for the current mode (swimming low, standing high).</summary>
+        public float EyeHeight => Mode == DiverMode.Swim ? swimHeadHeight : DeckHeadHeight;
+        /// <summary>Raised when something asks the (tracked) head to face a direction: respawns, boat start. Argument = yaw in degrees.</summary>
+        public event Action<float> FaceYawRequested;
+
         public Transform Head => head;
         public Camera ViewCamera => viewCamera;
         public Rigidbody Body => body != null ? body : (body = GetComponent<Rigidbody>());
@@ -163,6 +173,7 @@ namespace OceanDiscovery.Pollution
             if (head != null) head.rotation = Quaternion.Euler(pitch, yaw, 0f);
             SetMode(DiverMode.Swim);
             Physics.SyncTransforms();
+            if (ExternalHead) FaceYawRequested?.Invoke(yawDegrees);
         }
 
         /// <summary>Places the diver standing on the boat deck (feet at <paramref name="feetPosition"/>).</summary>
@@ -180,11 +191,13 @@ namespace OceanDiscovery.Pollution
             SetMode(DiverMode.Deck);
             if (head != null) { Vector3 hp = head.localPosition; hp.y = DeckHeadHeight; head.localPosition = hp; }
             Physics.SyncTransforms();
+            if (ExternalHead) FaceYawRequested?.Invoke(yawDegrees);
         }
 
-        /// <summary>Directly sets the view angles (cinematic pans, respawn).</summary>
+        /// <summary>Directly sets the view angles (cinematic pans, respawn). Ignored in XR: nobody turns a player's real head for them.</summary>
         public void SetLook(float yawDegrees, float pitchDegrees)
         {
+            if (ExternalHead) return;
             yaw = yawDegrees;
             pitch = Mathf.Clamp(pitchDegrees, -pitchLimit, pitchLimit);
             if (head != null) head.rotation = Quaternion.Euler(pitch, yaw, 0f);
@@ -210,6 +223,18 @@ namespace OceanDiscovery.Pollution
         void Update()
         {
             if (head == null || input == null) return;
+
+            if (ExternalHead)
+            {
+                // The headset owns the head pose; read the view angles back from it.
+                Vector3 f = head.forward;
+                Vector2 flat = new Vector2(f.x, f.z);
+                if (flat.sqrMagnitude > 0.0025f) yaw = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg;
+                pitch = Mathf.Clamp(-Mathf.Asin(Mathf.Clamp(f.y, -1f, 1f)) * Mathf.Rad2Deg, -pitchLimit, pitchLimit);
+                if (ControlEnabled && Mode != DiverMode.Swim && input.JumpPressed) jumpQueued = true;
+                lastHeadRotation = head.rotation;
+                return;
+            }
 
             if (ControlEnabled)
             {

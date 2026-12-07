@@ -13,7 +13,7 @@ using OceanDiscovery.Pollution.UI;
 namespace OceanDiscovery.Pollution.EditorTools
 {
     /// <summary>Assembles the playable scene: environment, systems, diver rig, litter, hazards, wildlife and UI.</summary>
-    public sealed class SceneComposer
+    public sealed partial class SceneComposer
     {
         readonly AssetLibrary lib;
         readonly WorldBuilder world = new WorldBuilder();
@@ -253,7 +253,11 @@ namespace OceanDiscovery.Pollution.EditorTools
 
             var head = Child("Head", player.transform, new Vector3(0f, 0.35f, 0f));
             headT = head.transform;
-            var camGo = Child("Camera", head.transform);
+            // XR Origin (VR Rig) → Camera Offset → Main Camera. On the desktop the camera offset simply follows the Head; with a headset the
+            // tracked camera drives the Head instead (see XRPlayerRig).
+            var xrRoot = Child("XR Origin (VR Rig)", player.transform);
+            var camOffset = Child("Camera Offset", xrRoot.transform);
+            var camGo = Child("Main Camera", camOffset.transform);
             camGo.tag = "MainCamera";
             cam = Add<Camera>(camGo);
             cam.nearClipPlane = 0.06f; cam.farClipPlane = 400f; cam.fieldOfView = 76f; cam.allowHDR = true;
@@ -327,6 +331,8 @@ namespace OceanDiscovery.Pollution.EditorTools
             vantage.rotation = Quaternion.Euler(0f, 36f, 0f);
 
             BuildAvatarAndBoat(player, camGo, head, hold, beamOrigin, torchGo, bubbles);
+            BuildXRRig(player, xrRoot, camOffset, camGo, head, torchGo, beamOrigin, camGo.GetComponent<ThirdPersonCamera>());
+            BuildXRDeckPad(boat.gameObject);
         }
 
         /// <summary>The visible diver (third person), its over-the-shoulder camera, the dive boat it starts on and the splash effects.</summary>

@@ -75,6 +75,19 @@ namespace OceanDiscovery.Pollution.EditorTools
             PrefabKit.SetRef(wi, "highlightProxy", proxy);
             PrefabKit.SetRefs(wi, "visuals", renderers);
             PrefabKit.SetVector3(wi, "labelOffset", new Vector3(0f, b.extents.y + labelLift, 0f));
+
+            // VR: the same piece can be taken with the hands (XR Grab Interactable). It stays dormant on the desktop;
+            // XRDebrisGrab switches it on when the VR rig is active and carries the game rules over.
+            var grab = root.AddComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+            grab.interactionLayers = UnityEngine.XR.Interaction.Toolkit.InteractionLayerMask.GetMask("Default");
+            grab.selectMode = UnityEngine.XR.Interaction.Toolkit.Interactables.InteractableSelectMode.Single;
+            grab.movementType = UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable.MovementType.VelocityTracking;
+            grab.useDynamicAttach = true;
+            grab.throwOnDetach = true;
+            grab.farAttachMode = UnityEngine.XR.Interaction.Toolkit.Attachment.InteractableFarAttachMode.Near;
+            grab.enabled = false;
+            var bridge = root.AddComponent<XRDebrisGrab>();
+            PrefabKit.SetRef(bridge, "interactable", grab);
             return root;
         }
 

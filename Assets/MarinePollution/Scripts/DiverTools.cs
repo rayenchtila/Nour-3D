@@ -48,9 +48,12 @@ namespace OceanDiscovery.Pollution
         public override void OnUnequip()
         {
             base.OnUnequip();
-            belt.Held.Release();
+            if (!belt.Held.IsExternalCarry) belt.Held.Release();   // a hand keeps what it holds when the tool changes
             scanTarget = null;
         }
+
+        /// <summary>In VR the hands grab (XR Grab Interactable); the trigger belongs to the scanner and the tools.</summary>
+        bool HandsGrab => belt.Diver != null && belt.Diver.ExternalHead;
 
         public override void Tick(float dt)
         {
@@ -58,7 +61,7 @@ namespace OceanDiscovery.Pollution
             IFocusTarget f = Focus.Current;
             float dist = Focus.CurrentDistance;
 
-            if (Input.UsePressed)
+            if (!HandsGrab && Input.UsePressed)
             {
                 if (held.Held != null) held.Release();
                 else if (f is WasteItem w && w.IsAvailable && dist <= Range)
@@ -67,7 +70,7 @@ namespace OceanDiscovery.Pollution
                     else held.TryGrab(w);
                 }
             }
-            if (Input.ReleasePressed && held.Held != null) held.Release();
+            if (!HandsGrab && Input.ReleasePressed && held.Held != null) held.Release();
 
             // Scanner: works on the carried item as well as on whatever is under the reticle.
             IScannable target = null;
@@ -106,12 +109,13 @@ namespace OceanDiscovery.Pollution
             if (held.Held != null)
             {
                 string scanHint = held.Held.CanScan ? $"  ·  Hold {Scan} to scan" : string.Empty;
+                if (HandsGrab) return $"Let go of the grip over the matching bin{scanHint}";
                 return $"Release {Use} over the matching bin{scanHint}";
             }
             if (focus is WasteItem w)
             {
                 if (w.Locked) return "Seal the leak first (tool 3)";
-                string grab = $"{Use} grab";
+                string grab = HandsGrab ? "Squeeze the grip to grab" : $"{Use} grab";
                 return w.CanScan ? $"{grab}  ·  Hold {Scan} to scan" : grab;
             }
             if (focus is IScannable s && s.CanScan) return $"Hold {Scan} to scan";

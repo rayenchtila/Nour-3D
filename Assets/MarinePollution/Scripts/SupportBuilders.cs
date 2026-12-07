@@ -115,22 +115,24 @@ namespace OceanDiscovery.Pollution.EditorTools
 
             Btn("Boost").AddBinding("<Keyboard>/leftShift", groups: kb);
             map.FindAction("Boost").AddBinding("<Gamepad>/leftStickPress", groups: gp);
-            map.FindAction("Boost").AddBinding("<XRController>{LeftHand}/{GripButton}", groups: xr);
+            map.FindAction("Boost").AddBinding("<XRController>{LeftHand}/{Primary2DAxisClick}", groups: xr);   // VR: grips grab, so boost is the left stick click
 
             var use = Btn("Use");
             use.AddBinding("<Mouse>/leftButton", groups: kb); use.AddBinding("<Gamepad>/rightTrigger", groups: gp); use.AddBinding("<XRController>{RightHand}/{TriggerButton}", groups: xr);
             var scan = Btn("Scan");
             scan.AddBinding("<Mouse>/rightButton", groups: kb); scan.AddBinding("<Gamepad>/leftTrigger", groups: gp); scan.AddBinding("<XRController>{LeftHand}/{TriggerButton}", groups: xr);
-            var release = Btn("Release");
-            release.AddBinding("<Keyboard>/g", groups: kb); release.AddBinding("<Gamepad>/buttonWest", groups: gp); release.AddBinding("<XRController>{RightHand}/{GripButton}", groups: xr);
+            var release = Btn("Release");   // VR: no binding, a hand lets go when the grip is released
+            release.AddBinding("<Keyboard>/g", groups: kb); release.AddBinding("<Gamepad>/buttonWest", groups: gp);
 
             var next = Btn("ToolNext");
             next.AddBinding("<Mouse>/scroll/up", groups: kb); next.AddBinding("<Keyboard>/rightBracket", groups: kb); next.AddBinding("<Gamepad>/dpad/right", groups: gp);
+            next.AddBinding("<XRController>{RightHand}/{SecondaryButton}", groups: xr);   // VR: B
             var prev = Btn("ToolPrev");
             prev.AddBinding("<Mouse>/scroll/down", groups: kb); prev.AddBinding("<Keyboard>/leftBracket", groups: kb); prev.AddBinding("<Gamepad>/dpad/left", groups: gp);
             for (int i = 1; i <= 4; i++) Btn("Tool" + i).AddBinding("<Keyboard>/" + i, groups: kb);
 
             var torch = Btn("Torch"); torch.AddBinding("<Keyboard>/f", groups: kb); torch.AddBinding("<Gamepad>/dpad/up", groups: gp);
+            torch.AddBinding("<XRController>{LeftHand}/{PrimaryButton}", groups: xr);   // VR: X
             var codex = Btn("Codex"); codex.AddBinding("<Keyboard>/tab", groups: kb); codex.AddBinding("<Gamepad>/select", groups: gp); codex.AddBinding("<XRController>{LeftHand}/{SecondaryButton}", groups: xr);
             var minimap = Btn("Map"); minimap.AddBinding("<Keyboard>/m", groups: kb); minimap.AddBinding("<Gamepad>/dpad/down", groups: gp);
             var pause = Btn("Pause"); pause.AddBinding("<Keyboard>/escape", groups: kb); pause.AddBinding("<Gamepad>/start", groups: gp); pause.AddBinding("<XRController>{LeftHand}/{MenuButton}", groups: xr);

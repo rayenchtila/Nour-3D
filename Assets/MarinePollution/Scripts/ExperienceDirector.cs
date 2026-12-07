@@ -247,6 +247,8 @@ namespace OceanDiscovery.Pollution
             {
                 briefingYaw += briefingPanDegreesPerSecond * Time.deltaTime;
                 diver.SetLook(briefingYaw, 8f);
+                // a headset cannot click the flat Begin button: the A button on the right controller starts the dive
+                if (XRPlayerRig.Active && input.ConfirmPressed) BeginExperience();
             }
 
             if (input.PausePressed)

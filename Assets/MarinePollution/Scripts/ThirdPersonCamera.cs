@@ -37,6 +37,8 @@ namespace OceanDiscovery.Pollution
 
         public CameraViewMode Mode { get; set; }
         public bool IsThirdPerson { get; private set; }
+        /// <summary>True while a headset owns the camera (XR): the third-person view steps aside and the avatar hides.</summary>
+        public bool Suspended { get; set; }
         /// <summary>Distance between the camera and the diver's head right now.</summary>
         public float CurrentDistance { get; private set; }
 
@@ -72,6 +74,18 @@ namespace OceanDiscovery.Pollution
         void LateUpdate()
         {
             if (diver == null || diver.Head == null) return;
+            if (Suspended)
+            {
+                // XR: the tracked camera is not ours to move. Report "first person" so the avatar hides and the head parts go back to the head.
+                if (IsThirdPerson || CurrentDistance > 0f)
+                {
+                    IsThirdPerson = false;
+                    CurrentDistance = 0f;
+                    if (diver.AimSource == transform) diver.AimSource = null;
+                }
+                initialised = false;
+                return;
+            }
             ExperienceDirector dir = ExperienceDirector.Instance;
             GameState state = dir != null ? dir.State : GameState.Diving;
 

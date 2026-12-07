@@ -58,7 +58,7 @@ namespace OceanDiscovery.Pollution.Tests
             foreach (var w in WasteItem.Active) Assert.IsNotNull(w.Type, "item without type: " + w.name);
             foreach (BinCategory c in System.Enum.GetValues(typeof(BinCategory)))
                 Assert.IsTrue(WasteBin.All.Any(b => b.Category == c), "missing bin " + c);
-            Assert.Greater(ExperienceDirector.Instance.Diver.Head.GetComponentInChildren<Camera>().farClipPlane, 100f);
+            Assert.Greater(ExperienceDirector.Instance.Diver.ViewCamera.farClipPlane, 100f);
             Assert.GreaterOrEqual(CodexSystem.Instance.TotalCount, 28);
             // health starts low so there is something to recover
             Assert.Less(EcosystemManager.Instance.InitialOceanHealth, 55f);

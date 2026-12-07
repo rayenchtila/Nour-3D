@@ -4,15 +4,20 @@ A complete, self-contained module that simulates marine pollution and turns it i
 environmental-awareness experience: an underwater dive site ("Coral Cove") where the player identifies, collects,
 sorts and removes waste, stops the sources of pollution and watches the reef respond.
 
-Everything lives in `Assets/MarinePollution/` and has its own assembly definitions, scene, input asset and
-UI Toolkit assets. It does **not** modify `ProjectSettings`, the URP asset, `SampleScene` or any other team member's files.
+Everything lives in `Assets/MarinePollution/` and has its own assembly definitions, scene, input assets and
+UI Toolkit assets. Only the VR player reaches outside the folder, and only for what a VR project needs: the XR packages in
+`Packages/manifest.json`, the XR Plug-in Management / OpenXR settings (`Assets/XR`, `Assets/XRI` and the XR entry in
+`ProjectSettings/EditorBuildSettings.asset`) and the toolkit's *XR Interaction Simulator* sample (`Assets/Samples`). It does **not**
+modify the URP asset, `SampleScene` or any other team member's files.
 
 ## Play it
 
 1. Open `Assets/MarinePollution/Scenes/MarinePollution_CoralCove.unity`.
 2. Press **Play** and choose **Start** (the start screen only has Start, Sound on/off and Quit). You start on the deck of the dive boat: walk to the open stern and jump in.
 
-Unity 6000.6 · URP 17.6 (Forward+) · Input System 1.20. No extra packages required.
+Unity 6000.6 · URP 17.6 (Forward+) · Input System 1.20 · XR Interaction Toolkit 3.6 · XR Plug-in Management 4.7 · OpenXR 1.18.
+The XR packages are already in the project's `Packages/manifest.json`; the module's assemblies reference them, so they must stay
+installed even if you only play on the desktop.
 
 ### Controls
 
@@ -34,7 +39,58 @@ Unity 6000.6 · URP 17.6 (Forward+) · Input System 1.20. No extra packages requ
 On the boat the movement keys walk (`W A S D`), `Shift` runs and `Space` / `E` (`RB`) jumps; on the stern platform the jump is a
 dive leap into the water. In the water the keys are the swimming keys above.
 
-XR-controller bindings (`<XRController>{LeftHand}/{RightHand}` usages) are declared in the same action map.
+### Play it in VR
+
+The same scene is a real VR/XR experience (not a first-person controller): inside the `Diver` object it has an **XR Origin (VR Rig)** →
+**Camera Offset** → **XR Camera** (head tracking), a **Left Controller** and a **Right Controller** that carry two visible black dive
+gloves with a glowing blue trim (the fingers close with the grip and the index finger stays out with the trigger, so the hand can point), an
+**XR Direct Interactor** (touch and grab with the hand), an **XR Ray Interactor** (a thin line that pulls debris up to 4 m away into the
+hand; it starts a hand's length in front of the glove so the diver's own body never blocks it), a **Teleport Interactor** on the right controller (green arc, green landing area), an **XR Interaction Manager** under `Systems` and
+the locomotion providers (snap turn, teleportation). Every piece of debris carries an **XR Grab Interactable**; the seabed is a **Teleportation
+Area** and the stern of the boat a teleport pad. Nothing of the game was removed: the diver, the tools, the weight rule, the scanning and the bins are
+shared, and without a headset the same scene still plays with the keyboard and mouse above.
+
+* **With a headset:** plug it in (anything OpenXR: Meta Quest through Link, SteamVR, Windows Mixed Reality, HTC Vive, Valve Index) and press
+  Play. The rig sees the headset and switches to VR by itself.
+* **Without a headset:** the toolkit's *XR Interaction Simulator* starts by itself in the Editor when you press Play
+  (`Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator`). It adds a headset and two controllers you drive from the keyboard:
+  **`F` hands the mouse and keyboard over to the other hand** (left, right, left...) and **`B` moves both hands at the same time** (`F` goes back
+  to one hand; the simulator's own `[` picks the left controller, `]` the right one and both together both hands, but pressed together a second
+  time they switch the simulator to hand tracking: use `B`), `H` the head; the right mouse button turns mouse-look on and off; the mouse pointer
+  aims the hand(s) that move; `W A S D Q E` move the player (the camera and the hands together); `G` grip, `T` trigger, `1` A / X, `2` B / Y,
+  `3` stick click, `M` menu, `I J K L` the controller's stick; `Tab` takes the camera away from the hand(s) and gives it back (the keys then
+  move the hand(s) alone) and `R` resets them. `F` and `B` keep the camera moving with the hands (the simulator drops it whenever a hand key is
+  used, so they press `Tab` for you); if you switched the camera off with `Tab` they leave it off. `Left Shift` sends all of the controller
+  keys (`G T 1 2 3 M I J K L`) to the left controller instead of the right one.
+  A whole dive with the keys: `1` starts the dive; the pointer in the middle of the Game view, hold `3` (green arc) and let go to land on the
+  seabed; `Left Shift + I` swims the way you look (`I` alone rises, `K` alone dives, `J` `L` turn, the arrow keys turn the head); the pointer on
+  a piece of debris: `Left Shift + T` scans it and a tap on `G` (or one click of the left mouse button) pulls it into the hand.
+  **The grip is a switch with the simulator: the hand stays closed after the tap**, so the piece stays in the hand while you swim
+  (`Left Shift + I`, any other key); `G` (or a click) once more opens the hand and drops the piece gently where you are, it is never thrown.
+  (Real controllers keep the usual "squeeze to hold, let go to drop".)
+
+| Action | VR controller |
+|---|---|
+| Look | the headset |
+| Swim | Left stick (towards where the head looks) |
+| Rise / dive | Right stick up / down |
+| Turn | Right stick left / right (snap turn, 45°) |
+| Teleport | Hold the right stick click (green arc and landing area), release to go: onto the seabed or back onto the boat's stern deck |
+| Grab with the hand | Put a glove on a piece of debris and squeeze the grip; let go to drop it or to sort it into a bin |
+| Grab from afar | Point the thin ray at debris (up to 4 m) and squeeze the grip: it flies into the hand |
+| Use the tool | Right trigger |
+| Scan (hold) | Left trigger |
+| Next tool | `B` |
+| Dive torch | `X` |
+| Informations | `Y` |
+| Pause | Left menu button |
+| Kick harder | Left stick click |
+| Start the dive (briefing) · finish the dive | `A` |
+
+Limits: the HUD and the menus are flat UI Toolkit screens drawn over the picture, which a headset does not show (in a headset the briefing
+is a floating "Press A" prompt; the HUD, quiz and results appear on the desktop mirror only; turning them into world-space panels is the
+next step); no XR Socket Interactors; the leaking drum still cannot be grabbed before it is sealed (a game rule, in VR too); the
+automated tests drive simulated controllers, so a real headset is the one thing they cannot check.
 
 ### What the player is told
 
@@ -155,13 +211,17 @@ Scripts/  (one flat folder, grouped here by role)
   Life         EcosystemManager, EcosystemMember, CoralColony, VegetationPatch, FishSchool, DeadFish, SeaTurtle, JellyfishDrifter
   Player       DiverInput, DiverController (swim + boat deck), FocusDetector, HeldItemController, DiverToolbelt + DiverTools (Grabber/Scanner, Cutter, Sealant, Skimmer), DiveTorch
   Avatar       DiverAvatar (Animator parameters, body tilt, hand IK, tool props), ThirdPersonCamera, BoatPlatform, WaterEntryEffects
+  VR           XRPlayerRig (XR Origin, head and hand calibration, desktop fallback, floating briefing prompt), XRHandPose (finger curl of the gloves),
+               XRDebrisGrab (WasteItem <-> XR Grab Interactable), XRTeleportMode + DiverTeleportProvider (arc, landing on the seabed or the deck),
+               XRSimulatorHandSwitch (the letter F switches the simulator from one hand to the other, the letter B moves both hands)
   Missions     MissionManager (chapter runner; progress is read from cumulative stats, so nothing is missed)
   UI           UI Toolkit controllers (Hud, Briefing, Quiz, Codex, Pause, Results, Screen) + custom vector controls in UiElements (RingMeter, MiniMapView, MarkerLayer, StatusGlyph, TrendArrow, PauseIcon)
   Audio        AudioDirector, DiverBubbles, UserPrefs
   Editor       deterministic builders (meshes, textures, audio, materials, prefabs, terrain, scene): AssetLibrary*, AssetUtil, BuildPipeline,
                ContentData, PrefabKit, SceneComposer, SupportBuilders, WorldBuilder, MeshKit, Procedural*; the diver and the boat:
-               AssetLibrary.Diver / .DiverAnimator / .Boat, DiverClipLibrary + DiverClips (humanoid clip authoring)
-Tests/           play-mode tests: scene integrity, full playthrough, physics, pollution, real input devices, screenshots
+               AssetLibrary.Diver / .DiverAnimator / .Boat, DiverClipLibrary + DiverClips (humanoid clip authoring); the VR rig:
+               SceneComposer.XR, AssetLibrary.XR (gloves, line material, landing marker), XRInputBuilder (MarinePollutionXR.inputactions)
+Tests/           play-mode tests: scene integrity, full playthrough, physics, pollution, real input devices, the VR rig with simulated XR controllers, screenshots
 Shaders/         Organic (sway/swim/flutter + bleaching + biofouling), Translucent, WaterSurface, LightShaft, OilSlick, Outline, Particle
 UI/              UXML views, USS design system (Barlow), PanelSettings and theme
 ThirdParty/      Poly Haven models and textures, Khronos fish, Barlow fonts, Kevin Iglesias character (see CREDITS.md)
@@ -170,8 +230,10 @@ Data/            ExperienceSettings, WasteTypes, missions, quiz, codex, audio ba
 ```
 
 Systems communicate through `PollutionEvents` (static, cleared on subsystem registration). Gameplay talks to
-`DiverInput`/`DiverController`/`IFocusTarget` only, so a tracked HMD + hand rig can replace the desktop controller:
-drive `DiverController.Head` from the HMD, feed `DiverInput` from XR actions (already declared) and keep everything else.
+`DiverInput`/`DiverController`/`IFocusTarget` only, so the tracked headset and hands (`XRPlayerRig`) replace the desktop camera without
+touching the rules: the HMD drives `DiverController.Head`, `DiverInput` reads the XR actions (`MarinePollutionXR.inputactions` and the
+`XR` group of `MarinePollution.inputactions`), and the debris is grabbed through the toolkit (`XRDebrisGrab`) while `WasteItem`,
+`HeldItemController` and the bins keep deciding what a grab, a carry and a release mean.
 
 ### UI
 
@@ -195,7 +257,7 @@ Unity -batchmode -quit -projectPath <project> -executeMethod OceanDiscovery.Poll
 ## Testing
 
 Window ▸ General ▸ Test Runner ▸ PlayMode, or in batch mode
-`-runTests -testPlatform PlayMode`. Forty-two tests:
+`-runTests -testPlatform PlayMode`. Sixty-one tests:
 
 | Test | What it proves |
 |---|---|
@@ -236,6 +298,25 @@ Window ▸ General ▸ Test Runner ▸ PlayMode, or in batch mode
 | `ScreenTextTests.WaterQualityShowsAnArrowInsteadOfADot` | the HUD's water quality is a green up arrow in good water and a down arrow beside a leaking drum, never a dot |
 | `PauseMenuTests.PauseMenuTitleIsAWhitePausedWithAnIcon` | the pause menu opens with the word PAUSED in big white text and a white pause icon (a ring around two bars, checked in the rendered picture) in front of it, centred above the buttons; the old "DIVE PAUSED" line and "Take a breath" heading are gone |
 | `SealRegressionTests` | holding the sealant on a leaking drum seals it (the reticle reports the drum as debris, so the tool finds the leak on the same object) |
+| `XRPlayerTests.TheVrRigAppearsAndFollowsTheHeadsetAndControllers` | with a simulated headset and two simulated controllers the XR Origin (VR Rig), the XR Camera and both gloved hands appear, the camera follows the head and each hand follows its controller |
+| `XRPlayerTests.TheBriefingShowsAFloatingPromptAndTheAButtonStartsTheDive` | in a headset the briefing is a floating "Press A" prompt (picture), and the `A` button starts the dive |
+| `XRPlayerTests.HeadTurnsTheView` | turning the headset turns the camera and the aim |
+| `XRPlayerTests.FingersCloseWithGripAndTriggerAndTheHandCanPoint` | the glove's fingers close with the grip, the index finger stays out with the trigger so the hand points (pictures: open, fist, pointing) |
+| `XRPlayerTests.TheDirectInteractorGrabsDebrisWithTheGripAndLetsGo` | a glove on a bottle and the grip: the XR Direct Interactor grabs the XR Grab Interactable, the game counts the item as carried, the bottle follows the hand, the fingers close on it, and letting go drops it (picture) |
+| `XRPlayerTests.TheRayInteractorPullsDistantDebrisToTheHand` | the ray line is drawn from the hand to a bottle 2 m away (picture), and the grip pulls the bottle into the hand (picture) |
+| `XRPlayerTests.ALeakingDrumRefusesToBeGrabbed` | the glove touches a leaking drum but cannot take it (game rule, in VR too) |
+| `XRPlayerTests.SnapTurnRotatesTheRigAroundTheHead` | the right stick sideways turns the rig 45° around the head, the head does not move |
+| `XRPlayerTests.TheLeftStickSwimsTheDiverTheWayTheHeadLooks` | the left stick swims the diver towards where the head faces |
+| `XRPlayerTests.TeleportOntoTheSeabedAndOntoTheBoatDeck` | a teleport request onto the seabed puts the head there 1.25 m above the sand; one onto the deck pad puts the diver standing on the boat |
+| `XRPlayerTests.HoldingTheTeleportButtonShowsTheArcAndReleasingTeleports` | holding the right stick click draws the green arc down to the sand (picture), releasing it teleports the head to the green landing area |
+| `XRPlayerTests.ACarriedPieceCanBeScannedAndSortedIntoTheBinByLettingGo` | the rules still hold with hands: a carried piece is scanned, and letting go over the right bin sorts it |
+| `XRHandSwitchTests.TheLetterFSwitchesTheSimulatorFromOneHandToTheOther` | with the real XR Interaction Simulator running, the letter `F` hands the keyboard and mouse from one hand to the other and back, and the simulator's own `[` and `]` keys still work |
+| `XRHandSwitchTests.TheLetterBMovesBothHandsAtTheSameTime` | the letter `B` moves both hands at once, a second `B` does not switch the simulator to hand tracking, and `F` goes back to one hand |
+| `XRHandSwitchTests.TheCameraKeepsMovingWithTheHandsAfterFAndB` | after `F` (either hand) and after `B` the simulator still has the camera on, and `W` still moves the headset together with the hand(s) |
+| `XRHandSwitchTests.ACameraThePlayerSwitchedOffWithTabStaysOffAfterFAndB` | with the camera switched off by `Tab`, `W` moves only the hand, `F` and `B` leave the camera off, and `Tab` brings it back with both hands |
+| `XRSimulatorKeysTests.WithTheSimulatorKeysYouStartTheDiveGetIntoTheWaterAndSwim` | the real simulator and only its keys: `1` starts the dive, `3` held and released teleports into the water, `Left Shift + I` swims, `I` rises, the arrow keys turn the view and swimming still works after `F` |
+| `XRSimulatorKeysTests.WithTheSimulatorKeysYouScanGrabCarryAndSortAPieceOfDebris` | the real simulator and only its keys: the pointer on a piece and `Left Shift + T` scan it, one tap on `G` takes it and the hand keeps it (through `Left Shift` and a swim with `Left Shift + I`, the piece stays at the hand and counts as carried), a second tap on `G` lets go and the piece is dropped, not thrown (slower than the diver who let it go) |
+| `XRSimulatorKeysTests.WithTheSimulatorMouseAClickTakesAPieceAndAnotherClickLetsGo` | the real simulator and only the mouse: one quick click on a piece takes it, the hand keeps it while swimming with `Left Shift + I`, a second click lets go |
 | `ShowcaseTests.CaptureTour` | writes reference screenshots of every major view (set `MP_SHOTS` to choose the folder) |
 | `BakeTests.BakeStationSignage` | bakes the bin labels and station sign from `Labels.uxml` (UI Toolkit) into textures |
 
